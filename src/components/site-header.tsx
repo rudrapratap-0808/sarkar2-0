@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, ShoppingBag, X, LogOut } from "lucide-react";
+import { Menu, ShoppingBag, X, LogOut, Sun, Moon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SARKAR_LOGO_URL } from "@/lib/logo";
 import { SARKAR_NAME } from "@/lib/tagline";
@@ -8,7 +8,22 @@ import { SARKAR_NAME } from "@/lib/tagline";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState<{ email?: string } | null>(null);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
+    setTheme(saved);
+    document.documentElement.classList.toggle("light", saved === "light");
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("light", next === "light");
+    localStorage.setItem("theme", next);
+  }
+
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -54,6 +69,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-white"
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
+
           <Link
             to="/store"
             className="liquid-glass flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-white"
@@ -87,13 +110,23 @@ export function SiteHeader() {
           )}
         </div>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="liquid-glass rounded-full p-2 text-white md:hidden"
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="liquid-glass rounded-full p-2 text-white"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="liquid-glass rounded-full p-2 text-white"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+
       </div>
 
       {open && (
