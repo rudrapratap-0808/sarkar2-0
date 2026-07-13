@@ -110,13 +110,23 @@ export function SiteHeader() {
           )}
         </div>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="liquid-glass rounded-full p-2 text-white md:hidden"
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="liquid-glass rounded-full p-2 text-white"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="liquid-glass rounded-full p-2 text-white"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+
       </div>
 
       {open && (
