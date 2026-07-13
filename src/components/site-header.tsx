@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, ShoppingBag, X, LogOut } from "lucide-react";
+import { Menu, ShoppingBag, X, LogOut, Sun, Moon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SARKAR_LOGO_URL } from "@/lib/logo";
 import { SARKAR_NAME } from "@/lib/tagline";
