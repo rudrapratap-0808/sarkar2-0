@@ -8,7 +8,22 @@ import { SARKAR_NAME } from "@/lib/tagline";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState<{ email?: string } | null>(null);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
+    setTheme(saved);
+    document.documentElement.classList.toggle("light", saved === "light");
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("light", next === "light");
+    localStorage.setItem("theme", next);
+  }
+
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
