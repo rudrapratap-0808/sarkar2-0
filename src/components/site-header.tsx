@@ -69,6 +69,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-white"
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
+
           <Link
             to="/store"
             className="liquid-glass flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-white"
