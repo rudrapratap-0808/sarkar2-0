@@ -7,8 +7,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SARKAR_NAME, SARKAR_TAGLINE } from "@/lib/tagline";
 
-const HERO_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4";
+import heroVideoAsset from "@/assets/hero-workers.mp4.asset.json";
+import heroFallback from "@/assets/hero-workers-fallback.jpg";
+
+const HERO_VIDEO = heroVideoAsset.url;
+const HERO_FALLBACK = heroFallback;
 
 export const Route = createFileRoute("/")({
   component: HomePage,
