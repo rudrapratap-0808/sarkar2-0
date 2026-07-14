@@ -17,6 +17,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as WorkersIdRouteImport } from './routes/workers.$id'
+import { Route as StoreElectronicsRouteImport } from './routes/store.electronics'
 import { Route as StoreElectricalRouteImport } from './routes/store.electrical'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -61,6 +62,11 @@ const WorkersIdRoute = WorkersIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => WorkersRoute,
 } as any)
+const StoreElectronicsRoute = StoreElectronicsRouteImport.update({
+  id: '/store/electronics',
+  path: '/store/electronics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoreElectricalRoute = StoreElectricalRouteImport.update({
   id: '/store/electrical',
   path: '/store/electrical',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/store/electrical': typeof StoreElectricalRoute
+  '/store/electronics': typeof StoreElectronicsRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store/': typeof StoreIndexRoute
 }
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/store/electrical': typeof StoreElectricalRoute
+  '/store/electronics': typeof StoreElectronicsRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store': typeof StoreIndexRoute
 }
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
   '/store/electrical': typeof StoreElectricalRoute
+  '/store/electronics': typeof StoreElectronicsRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store/': typeof StoreIndexRoute
 }
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/chat'
     | '/store/electrical'
+    | '/store/electronics'
     | '/workers/$id'
     | '/store/'
   fileRoutesByTo: FileRoutesByTo
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/chat'
     | '/store/electrical'
+    | '/store/electronics'
     | '/workers/$id'
     | '/store'
   id:
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/api/chat'
     | '/store/electrical'
+    | '/store/electronics'
     | '/workers/$id'
     | '/store/'
   fileRoutesById: FileRoutesById
@@ -175,6 +187,7 @@ export interface RootRouteChildren {
   WorkersRoute: typeof WorkersRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
   StoreElectricalRoute: typeof StoreElectricalRoute
+  StoreElectronicsRoute: typeof StoreElectronicsRoute
   StoreIndexRoute: typeof StoreIndexRoute
 }
 
@@ -235,6 +248,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/workers/$id'
       preLoaderRoute: typeof WorkersIdRouteImport
       parentRoute: typeof WorkersRoute
+    }
+    '/store/electronics': {
+      id: '/store/electronics'
+      path: '/store/electronics'
+      fullPath: '/store/electronics'
+      preLoaderRoute: typeof StoreElectronicsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/store/electrical': {
       id: '/store/electrical'
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkersRoute: WorkersRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
   StoreElectricalRoute: StoreElectricalRoute,
+  StoreElectronicsRoute: StoreElectronicsRoute,
   StoreIndexRoute: StoreIndexRoute,
 }
 export const routeTree = rootRouteImport
