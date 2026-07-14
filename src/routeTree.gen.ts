@@ -17,6 +17,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as WorkersIdRouteImport } from './routes/workers.$id'
+import { Route as StoreElectricalRouteImport } from './routes/store.electrical'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -60,6 +61,11 @@ const WorkersIdRoute = WorkersIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => WorkersRoute,
 } as any)
+const StoreElectricalRoute = StoreElectricalRouteImport.update({
+  id: '/store/electrical',
+  path: '/store/electrical',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/store/electrical': typeof StoreElectricalRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store/': typeof StoreIndexRoute
 }
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/store/electrical': typeof StoreElectricalRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store': typeof StoreIndexRoute
 }
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/api/chat': typeof ApiChatRoute
+  '/store/electrical': typeof StoreElectricalRoute
   '/workers/$id': typeof WorkersIdRoute
   '/store/': typeof StoreIndexRoute
 }
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/api/chat'
+    | '/store/electrical'
     | '/workers/$id'
     | '/store/'
   fileRoutesByTo: FileRoutesByTo
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/api/chat'
+    | '/store/electrical'
     | '/workers/$id'
     | '/store'
   id:
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/api/chat'
+    | '/store/electrical'
     | '/workers/$id'
     | '/store/'
   fileRoutesById: FileRoutesById
@@ -162,6 +174,7 @@ export interface RootRouteChildren {
   RegisterWorkerRoute: typeof RegisterWorkerRoute
   WorkersRoute: typeof WorkersRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
+  StoreElectricalRoute: typeof StoreElectricalRoute
   StoreIndexRoute: typeof StoreIndexRoute
 }
 
@@ -223,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkersIdRouteImport
       parentRoute: typeof WorkersRoute
     }
+    '/store/electrical': {
+      id: '/store/electrical'
+      path: '/store/electrical'
+      fullPath: '/store/electrical'
+      preLoaderRoute: typeof StoreElectricalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -279,6 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterWorkerRoute: RegisterWorkerRoute,
   WorkersRoute: WorkersRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
+  StoreElectricalRoute: StoreElectricalRoute,
   StoreIndexRoute: StoreIndexRoute,
 }
 export const routeTree = rootRouteImport
