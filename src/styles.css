@@ -126,4 +126,23 @@
             mask-composite: exclude;
     pointer-events: none;
   }
+
+  /* Hero video overlay — dark by default, light in light mode */
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.35) 40%,
+      rgba(0, 0, 0, 0.85) 100%
+    );
+  }
+  html.light .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.15) 40%,
+      rgba(250, 250, 250, 0.85) 100%
+    ) !important;
+  }
 }
+

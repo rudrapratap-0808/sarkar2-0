@@ -7,8 +7,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SARKAR_NAME, SARKAR_TAGLINE } from "@/lib/tagline";
 
-const HERO_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4";
+import heroVideoAsset from "@/assets/hero-workers.mp4.asset.json";
+import heroFallback from "@/assets/hero-workers-fallback.jpg";
+
+const HERO_VIDEO = heroVideoAsset.url;
+const HERO_FALLBACK = heroFallback;
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -17,6 +20,22 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const rafRef = useRef<number | null>(null);
+  const [enableVideo, setEnableVideo] = useState(false);
+
+  useEffect(() => {
+    // Detect slow connections / data-saver — skip the video, keep the poster.
+    const nav = navigator as Navigator & {
+      connection?: { effectiveType?: string; saveData?: boolean };
+    };
+    const c = nav.connection;
+    const slow =
+      c?.saveData ||
+      (c?.effectiveType && ["slow-2g", "2g", "3g"].includes(c.effectiveType));
+    if (slow) return;
+    // Defer video mount until after first paint for perf.
+    const t = setTimeout(() => setEnableVideo(true), 200);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -32,45 +51,50 @@ function HomePage() {
       rafRef.current = requestAnimationFrame(tick);
     };
     const onCanPlay = () => { v.play().catch(() => {}); fade(0, 1, 600); };
-    const onTime = () => {
-      if (v.duration && v.duration - v.currentTime <= 0.55) {
-        const cur = parseFloat(v.style.opacity || "1");
-        if (cur > 0.05) fade(cur, 0, 500);
-      }
-    };
     const onEnded = () => {
-      v.style.opacity = "0";
-      setTimeout(() => { v.currentTime = 0; v.play().catch(() => {}); fade(0, 1, 500); }, 100);
+      v.currentTime = 0;
+      v.play().catch(() => {});
     };
     v.addEventListener("canplay", onCanPlay);
-    v.addEventListener("timeupdate", onTime);
     v.addEventListener("ended", onEnded);
     return () => {
       v.removeEventListener("canplay", onCanPlay);
-      v.removeEventListener("timeupdate", onTime);
       v.removeEventListener("ended", onEnded);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [enableVideo]);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white transition-colors duration-500">
       {/* Hero */}
       <section className="relative flex min-h-screen flex-col overflow-hidden">
-        <video
-          ref={videoRef}
-          src={HERO_VIDEO}
-          muted
-          autoPlay
-          playsInline
-          preload="auto"
-          className="absolute inset-0 h-full w-full object-cover object-bottom"
-          style={{ opacity: 0 }}
+        {/* Fallback poster (also shown on slow connections) */}
+        <img
+          src={HERO_FALLBACK}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black" />
+        {enableVideo && (
+          <video
+            ref={videoRef}
+            src={HERO_VIDEO}
+            poster={HERO_FALLBACK}
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            style={{ opacity: 0, transition: "opacity 600ms ease" }}
+          />
+        )}
+        {/* Theme-aware overlay: dark in dark mode, light in light mode */}
+        <div className="hero-overlay absolute inset-0 transition-colors duration-500" />
         <div className="relative z-20">
           <SiteHeader />
         </div>
+
 
         <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
           <p lang="hi" className="font-display text-xl italic leading-snug text-white/80 md:text-2xl">
