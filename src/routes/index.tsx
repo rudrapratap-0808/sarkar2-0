@@ -234,10 +234,6 @@ function StoreTeaserSection() {
       icon: Store,
     },
   ];
-      body: "Mobiles, laptops, TVs, CCTV, appliances and components — shop with confidence.",
-      icon: Store,
-    },
-  ];
   return (
     <section className="bg-black px-6 py-24">
       <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
