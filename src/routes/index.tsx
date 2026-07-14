@@ -220,16 +220,20 @@ function CategoriesSection() {
 function StoreTeaserSection() {
   const cards = [
     {
-      to: "/store",
+      to: "/store/electrical" as const,
       tag: "Sarkar2.0 Store",
       title: "Electrical",
       body: "Wires, switches, MCBs, fans, lights, inverters, solar — every electrical essential in one shelf.",
       icon: Zap,
     },
     {
-      to: "/store",
+      to: "/store/electronics" as const,
       tag: "Sarkar2.0 Store",
       title: "Electronics",
+      body: "Mobiles, laptops, TVs, CCTV, appliances and components — shop with confidence.",
+      icon: Store,
+    },
+  ];
       body: "Mobiles, laptops, TVs, CCTV, appliances and components — shop with confidence.",
       icon: Store,
     },
