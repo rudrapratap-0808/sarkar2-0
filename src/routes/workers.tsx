@@ -5,6 +5,7 @@ import { Star, MapPin, Phone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useT } from "@/lib/i18n";
 
 const search = z.object({
   q: z.string().optional(),
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/workers")({
 
 function WorkersPage() {
   const { q, district, city } = useSearch({ from: "/workers" });
+  const { t } = useT();
 
   const { data: workers, isLoading } = useQuery({
     queryKey: ["workers", q, district, city],
@@ -45,19 +47,19 @@ function WorkersPage() {
     <div className="min-h-screen bg-black text-white">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-xs uppercase tracking-widest text-white/40">Workers directory</p>
+        <p className="text-xs uppercase tracking-widest text-white/40">{t("Workers directory")}</p>
         <h1 className="mt-2 font-display text-5xl italic tracking-tight md:text-7xl">
-          Find your <em className="not-italic text-white/50">mistri</em>.
+          {t("Find your")} <em className="not-italic text-white/50">{t("mistri")}</em>.
         </h1>
-        <p className="mt-3 text-sm text-white/60">Only admin-verified profiles. Showing {workers?.length ?? 0} results.</p>
+        <p className="mt-3 text-sm text-white/60">{t("Only admin-verified profiles. Showing")} {workers?.length ?? 0} {t("results.")}</p>
 
-        {isLoading && <div className="mt-16 text-center text-sm text-white/50">Loading…</div>}
+        {isLoading && <div className="mt-16 text-center text-sm text-white/50">{t("Loading…")}</div>}
         {!isLoading && (!workers || workers.length === 0) && (
           <div className="liquid-glass mt-16 rounded-3xl p-10 text-center">
-            <div className="font-display text-3xl italic text-white/80">No workers found yet.</div>
-            <p className="mt-2 text-sm text-white/50">Be the first to register in your area.</p>
+            <div className="font-display text-3xl italic text-white/80">{t("No workers found yet.")}</div>
+            <p className="mt-2 text-sm text-white/50">{t("Be the first to register in your area.")}</p>
             <Link to="/register-worker" className="mt-6 inline-block rounded-full bg-[#E53935] px-6 py-3 text-sm font-semibold text-white">
-              Register as worker
+              {t("Register as worker")}
             </Link>
           </div>
         )}

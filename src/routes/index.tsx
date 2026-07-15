@@ -5,7 +5,8 @@ import { ArrowRight, Search, ShieldCheck, Sparkles, Zap, Wrench, MapPin, Store, 
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { SARKAR_NAME, SARKAR_TAGLINE } from "@/lib/tagline";
+import { SARKAR_TAGLINE } from "@/lib/tagline";
+import { useT } from "@/lib/i18n";
 
 import heroVideoAsset from "@/assets/hero-workers.mp4.asset.json";
 import heroFallback from "@/assets/hero-workers-fallback.jpg";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { t } = useT();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const [enableVideo, setEnableVideo] = useState(false);
@@ -102,32 +104,32 @@ function HomePage() {
           </p>
 
           <h1 className="mt-6 font-display text-5xl leading-[1.02] tracking-tight text-white md:text-7xl lg:text-8xl">
-            Every mistri, <em className="italic text-white/70">one</em> platform.
+            {t("Every mistri, one platform.")}
           </h1>
 
           <p className="mt-5 max-w-xl text-sm text-white/70 md:text-base">
-            Verified electricians, plumbers, painters, mechanics and every skilled worker in your district — plus a full electrical & electronics store.
+            {t("Verified electricians, plumbers, painters, mechanics and every skilled worker in your district — plus a full electrical & electronics store.")}
           </p>
 
           <HeroSearch />
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link to="/workers" className="liquid-glass rounded-full px-6 py-3 text-sm font-medium text-white">
-              Browse workers
+              {t("Browse workers")}
             </Link>
             <Link
               to="/register-worker"
               className="rounded-full bg-[#E53935] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(229,57,53,0.6)] transition-transform hover:scale-[1.02]"
             >
-              Register as worker
+              {t("Register as worker")}
             </Link>
           </div>
         </div>
 
         <div className="relative z-10 flex items-center justify-center gap-6 pb-10 text-xs text-white/50">
-          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> Admin verified</span>
-          <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> All UP districts</span>
-          <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" /> Free to browse</span>
+          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> {t("Admin verified")}</span>
+          <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> {t("All UP districts")}</span>
+          <span className="inline-flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5" /> {t("Free to browse")}</span>
         </div>
       </section>
 
@@ -142,6 +144,7 @@ function HomePage() {
 function HeroSearch() {
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const { t } = useT();
   return (
     <form
       onSubmit={(e) => {
@@ -154,12 +157,12 @@ function HeroSearch() {
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Search by profession, city or district…"
+        placeholder={t("Search by profession, city or district…")}
         className="flex-1 bg-transparent py-2 text-sm text-white placeholder:text-white/40 focus:outline-none"
       />
       <button
         type="submit"
-        aria-label="Search"
+        aria-label={t("Search")}
         className="rounded-full bg-white p-2.5 text-black transition-transform hover:scale-105"
       >
         <ArrowRight className="h-4 w-4" />
@@ -169,6 +172,7 @@ function HeroSearch() {
 }
 
 function CategoriesSection() {
+  const { t, lang } = useT();
   const { data } = useQuery({
     queryKey: ["categories"],
     queryFn: async () => {
@@ -186,13 +190,13 @@ function CategoriesSection() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-xs uppercase tracking-widest text-white/40">Categories</p>
+            <p className="text-xs uppercase tracking-widest text-white/40">{t("Categories")}</p>
             <h2 className="mt-2 font-display text-4xl italic tracking-tight text-white md:text-6xl">
-              Whatever you need <em className="not-italic text-white/50">fixed</em>.
+              {t("Whatever you need")} <em className="not-italic text-white/50">{t("fixed")}</em>{lang === "hi" ? "" : "."}
             </h2>
           </div>
           <Link to="/workers" className="hidden text-sm text-white/60 hover:text-white md:inline">
-            View all →
+            {t("View all →")}
           </Link>
         </div>
 
@@ -206,8 +210,12 @@ function CategoriesSection() {
             >
               <Wrench className="h-5 w-5 text-white/60 group-hover:text-white" />
               <div className="mt-6">
-                <div className="text-sm font-medium text-white">{c.name}</div>
-                {c.name_hi && <div className="text-xs text-white/40" lang="hi">{c.name_hi}</div>}
+                <div className="text-sm font-medium text-white">
+                  {lang === "hi" && c.name_hi ? c.name_hi : c.name}
+                </div>
+                {c.name_hi && lang === "en" && (
+                  <div className="text-xs text-white/40" lang="hi">{c.name_hi}</div>
+                )}
               </div>
             </Link>
           ))}
@@ -218,19 +226,20 @@ function CategoriesSection() {
 }
 
 function StoreTeaserSection() {
+  const { t } = useT();
   const cards = [
     {
       to: "/store/electrical" as const,
-      tag: "Sarkar2.0 Store",
-      title: "Electrical",
-      body: "Wires, switches, MCBs, fans, lights, inverters, solar — every electrical essential in one shelf.",
+      tag: t("Sarkar2.0 Store"),
+      title: t("Electrical"),
+      body: t("Wires, switches, MCBs, fans, lights, inverters, solar — every electrical essential in one shelf."),
       icon: Zap,
     },
     {
       to: "/store/electronics" as const,
-      tag: "Sarkar2.0 Store",
-      title: "Electronics",
-      body: "Mobiles, laptops, TVs, CCTV, appliances and components — shop with confidence.",
+      tag: t("Sarkar2.0 Store"),
+      title: t("Electronics"),
+      body: t("Mobiles, laptops, TVs, CCTV, appliances and components — shop with confidence."),
       icon: Store,
     },
   ];
@@ -247,7 +256,7 @@ function StoreTeaserSection() {
             <h3 className="mt-3 font-display text-5xl italic text-white md:text-6xl">{c.title}</h3>
             <p className="mt-4 max-w-md text-sm text-white/60">{c.body}</p>
             <div className="mt-8 inline-flex items-center gap-2 text-sm text-white/80">
-              Enter store <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {t("Enter store")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
             <c.icon className="absolute -bottom-6 -right-6 h-40 w-40 text-white/[0.04]" />
           </Link>
@@ -258,17 +267,18 @@ function StoreTeaserSection() {
 }
 
 function HowItWorksSection() {
+  const { t } = useT();
   const steps = [
-    { icon: Search, title: "Search", body: "Pick your district, city, area and worker category." },
-    { icon: Users, title: "Choose", body: "Compare ratings, experience and charges. Only admin-verified profiles." },
-    { icon: ShieldCheck, title: "Book & pay", body: "Call, WhatsApp or book. Rate the work and keep a permanent history." },
+    { icon: Search, title: t("Search"), body: t("Pick your district, city, area and worker category.") },
+    { icon: Users, title: t("Choose"), body: t("Compare ratings, experience and charges. Only admin-verified profiles.") },
+    { icon: ShieldCheck, title: t("Book & pay"), body: t("Call, WhatsApp or book. Rate the work and keep a permanent history.") },
   ];
   return (
     <section className="border-t border-white/10 bg-black px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs uppercase tracking-widest text-white/40">How it works</p>
+        <p className="text-xs uppercase tracking-widest text-white/40">{t("How it works")}</p>
         <h2 className="mt-2 font-display text-4xl italic tracking-tight text-white md:text-6xl">
-          Three <em className="not-italic text-white/50">simple</em> steps.
+          {t("Three")} <em className="not-italic text-white/50">{t("simple")}</em> {t("steps.")}
         </h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
@@ -284,3 +294,4 @@ function HowItWorksSection() {
     </section>
   );
 }
+
