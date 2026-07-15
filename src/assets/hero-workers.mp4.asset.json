@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6b4faae2-9e4c-48c0-ac54-25abe74193ba",
-  "project_id": "fb1d1623-baeb-4521-a34d-f8659d5a1450",
-  "url": "/__l5e/assets-v1/6b4faae2-9e4c-48c0-ac54-25abe74193ba/hero-workers.mp4",
-  "r2_key": "a/v1/fb1d1623-baeb-4521-a34d-f8659d5a1450/6b4faae2-9e4c-48c0-ac54-25abe74193ba/hero-workers.mp4",
-  "original_filename": "hero-workers.mp4",
-  "size": 2739720,
   "content_type": "video/mp4",
-  "created_at": "2026-07-14T17:13:11Z"
+  "created_at": "2026-07-14T17:13:11Z",
+  "original_filename": "hero-workers.mp4",
+  "project_id": "424bfd8a-8a61-4853-902a-c225a8aa0af7",
+  "r2_key": "a/v1/424bfd8a-8a61-4853-902a-c225a8aa0af7/6b4faae2-9e4c-48c0-ac54-25abe74193ba/hero-workers.mp4",
+  "size": 2739720,
+  "url": "/__l5e/assets-v1/6b4faae2-9e4c-48c0-ac54-25abe74193ba/hero-workers.mp4",
+  "version": 1
 }
