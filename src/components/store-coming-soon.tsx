@@ -3,8 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Bell, Cpu, Mail, Sparkles, User, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useT } from "@/lib/i18n";
 
 export function StoreComingSoon() {
+  const { t } = useT();
   const [showNotify, setShowNotify] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: "", contact: "" });
@@ -16,17 +18,17 @@ export function StoreComingSoon() {
     const contact = form.contact.trim();
 
     if (!name || name.length < 2) {
-      setError("Please enter your full name.");
+      setError(t("Please enter your full name."));
       return;
     }
     if (!contact) {
-      setError("Please enter your mobile number or email.");
+      setError(t("Please enter your mobile number or email."));
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[\+]?[\d\s\-]{7,15}$/;
     if (!emailRegex.test(contact) && !phoneRegex.test(contact)) {
-      setError("Please enter a valid mobile number or email address.");
+      setError(t("Please enter a valid mobile number or email address."));
       return;
     }
 
@@ -55,12 +57,12 @@ export function StoreComingSoon() {
           <Sparkles className="absolute -bottom-2 -left-2 h-5 w-5 text-white/40" />
         </div>
 
-        <p className="text-xs uppercase tracking-widest text-white/40">Sarkar2.0 Store</p>
+        <p className="text-xs uppercase tracking-widest text-white/40">{t("Sarkar2.0 Store")}</p>
         <h1 className="mt-4 max-w-3xl font-display text-4xl italic leading-tight md:text-6xl">
-          Electrical & Electronics Store – <span className="text-[#E53935]">Coming Soon</span>
+          {t("Electrical & Electronics Store –")} <span className="text-[#E53935]">{t("Coming Soon")}</span>
         </h1>
         <p className="mt-6 max-w-xl text-sm text-white/60 md:text-base">
-          We're working hard to bring you a complete range of high-quality electrical and electronics products. Stay tuned for our grand launch!
+          {t("We're working hard to bring you a complete range of high-quality electrical and electronics products. Stay tuned for our grand launch!")}
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
@@ -68,13 +70,13 @@ export function StoreComingSoon() {
             onClick={() => setShowNotify(true)}
             className="inline-flex items-center gap-2 rounded-full bg-[#E53935] px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(229,57,53,0.6)] transition-transform hover:scale-[1.02]"
           >
-            <Bell className="h-4 w-4" /> Notify Me
+            <Bell className="h-4 w-4" /> {t("Notify Me")}
           </button>
           <Link
             to="/"
             className="inline-flex items-center gap-2 rounded-full liquid-glass px-7 py-3 text-sm font-medium text-white transition-transform hover:scale-[1.02]"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Home
+            <ArrowLeft className="h-4 w-4" /> {t("Back to Home")}
           </Link>
         </div>
 
@@ -95,33 +97,33 @@ export function StoreComingSoon() {
                       <Bell className="h-5 w-5 text-[#E53935]" />
                     </div>
                     <div>
-                      <h3 className="font-display text-2xl italic text-white">Get notified</h3>
-                      <p className="text-xs text-white/50">Be the first to know when we launch.</p>
+                      <h3 className="font-display text-2xl italic text-white">{t("Get notified")}</h3>
+                      <p className="text-xs text-white/50">{t("Be the first to know when we launch.")}</p>
                     </div>
                   </div>
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                       <label className="mb-1.5 flex items-center gap-1.5 text-xs text-white/70">
-                        <User className="h-3.5 w-3.5" /> Full name
+                        <User className="h-3.5 w-3.5" /> {t("Full name")}
                       </label>
                       <input
                         type="text"
                         value={form.name}
                         onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                        placeholder="Enter your name"
+                        placeholder={t("Enter your name")}
                         maxLength={80}
                         className="w-full rounded-xl bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#E53935]"
                       />
                     </div>
                     <div>
                       <label className="mb-1.5 flex items-center gap-1.5 text-xs text-white/70">
-                        <Mail className="h-3.5 w-3.5" /> Mobile or email
+                        <Mail className="h-3.5 w-3.5" /> {t("Mobile or email")}
                       </label>
                       <input
                         type="text"
                         value={form.contact}
                         onChange={(e) => setForm((f) => ({ ...f, contact: e.target.value }))}
-                        placeholder="Enter mobile number or email"
+                        placeholder={t("Enter mobile number or email")}
                         maxLength={120}
                         className="w-full rounded-xl bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#E53935]"
                       />
@@ -131,7 +133,7 @@ export function StoreComingSoon() {
                       type="submit"
                       className="w-full rounded-full bg-[#E53935] py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
                     >
-                      Notify Me
+                      {t("Notify Me")}
                     </button>
                   </form>
                 </>
@@ -140,7 +142,7 @@ export function StoreComingSoon() {
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-500/20">
                     <Sparkles className="h-7 w-7 text-green-400" />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl italic text-white">You're on the list!</h3>
+                  <h3 className="mt-5 font-display text-2xl italic text-white">{t("You're on the list!")}</h3>
                   <p className="mt-2 text-sm text-white/60">
                     Thanks {form.name.trim()}. We'll notify you at {form.contact.trim()} when the store goes live.
                   </p>
@@ -152,16 +154,16 @@ export function StoreComingSoon() {
                     }}
                     className="mt-6 rounded-full liquid-glass px-6 py-2 text-sm text-white"
                   >
-                    Close
+                    {t("Close")}
                   </button>
                 </div>
               )}
               <button
                 onClick={() => setShowNotify(false)}
                 className="absolute right-4 top-4 rounded-full p-2 text-white/50 hover:text-white"
-                aria-label="Close"
+                aria-label={t("Close")}
               >
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{t("Close")}</span>
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>

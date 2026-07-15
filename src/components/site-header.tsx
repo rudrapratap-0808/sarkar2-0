@@ -4,12 +4,15 @@ import { Menu, ShoppingBag, X, LogOut, Sun, Moon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SARKAR_LOGO_URL } from "@/lib/logo";
 import { SARKAR_NAME } from "@/lib/tagline";
+import { useT } from "@/lib/i18n";
+import { LanguageToggle } from "@/components/language-toggle";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState<{ email?: string } | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const navigate = useNavigate();
+  const { t } = useT();
 
   useEffect(() => {
     const saved = (localStorage.getItem("theme") as "dark" | "light" | null) ?? "dark";
@@ -63,15 +66,16 @@ export function SiteHeader() {
               className="text-sm text-white/70 transition-colors hover:text-white"
               activeProps={{ className: "text-white" }}
             >
-              {l.label}
+              {t(l.label)}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <LanguageToggle />
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={t("Toggle theme")}
             className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-white"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
@@ -81,39 +85,40 @@ export function SiteHeader() {
             to="/store"
             className="liquid-glass flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-white"
           >
-            <ShoppingBag className="h-3.5 w-3.5" /> Store
+            <ShoppingBag className="h-3.5 w-3.5" /> {t("Store")}
           </Link>
           {session ? (
             <>
               <Link to="/dashboard" className="text-sm text-white/80 hover:text-white">
-                Dashboard
+                {t("Dashboard")}
               </Link>
               <button
                 onClick={signOut}
                 className="liquid-glass flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium text-white"
               >
-                <LogOut className="h-3.5 w-3.5" /> Sign out
+                <LogOut className="h-3.5 w-3.5" /> {t("Sign out")}
               </button>
             </>
           ) : (
             <>
               <Link to="/auth" search={{ mode: "signup" as const }} className="text-sm text-white/80 hover:text-white">
-                Sign up
+                {t("Sign up")}
               </Link>
               <Link
                 to="/auth"
                 className="liquid-glass rounded-full px-5 py-1.5 text-xs font-medium text-white"
               >
-                Login
+                {t("Login")}
               </Link>
             </>
           )}
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <LanguageToggle compact />
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={t("Toggle theme")}
             className="liquid-glass rounded-full p-2 text-white"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -121,7 +126,7 @@ export function SiteHeader() {
           <button
             onClick={() => setOpen((v) => !v)}
             className="liquid-glass rounded-full p-2 text-white"
-            aria-label="Toggle menu"
+            aria-label={t("Toggle menu")}
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -138,16 +143,16 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5"
             >
-              {l.label}
+              {t(l.label)}
             </Link>
           ))}
           {session ? (
             <>
-              <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5">Dashboard</Link>
-              <button onClick={signOut} className="rounded-lg px-3 py-2 text-left text-sm text-white/80 hover:bg-white/5">Sign out</button>
+              <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5">{t("Dashboard")}</Link>
+              <button onClick={signOut} className="rounded-lg px-3 py-2 text-left text-sm text-white/80 hover:bg-white/5">{t("Sign out")}</button>
             </>
           ) : (
-            <Link to="/auth" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5">Login / Sign up</Link>
+            <Link to="/auth" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm text-white/80 hover:bg-white/5">{t("Login / Sign up")}</Link>
           )}
         </div>
       )}
