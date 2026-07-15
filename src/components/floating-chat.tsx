@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { useT } from "@/lib/i18n";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -10,6 +11,7 @@ const WELCOME: Msg = {
 };
 
 export function FloatingChat() {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([WELCOME]);
   const [input, setInput] = useState("");
@@ -68,7 +70,7 @@ export function FloatingChat() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          aria-label="Open chat assistant"
+          aria-label={t("Open chat assistant")}
           className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#E53935] text-white shadow-2xl shadow-black/50 transition-transform hover:scale-105"
         >
           <MessageCircle className="h-6 w-6" />
@@ -84,7 +86,7 @@ export function FloatingChat() {
             </div>
             <button
               onClick={() => setOpen(false)}
-              aria-label="Close chat"
+              aria-label={t("Close chat")}
               className="rounded-full p-1.5 text-white/60 hover:bg-white/5 hover:text-white"
             >
               <X className="h-4 w-4" />
@@ -106,7 +108,7 @@ export function FloatingChat() {
             ))}
             {busy && (
               <div className="mr-auto flex items-center gap-2 rounded-2xl bg-white/5 px-3 py-2 text-xs text-white/60">
-                <Loader2 className="h-3 w-3 animate-spin" /> Thinking…
+                <Loader2 className="h-3 w-3 animate-spin" /> {t("Thinking…")}
               </div>
             )}
           </div>
@@ -115,7 +117,7 @@ export function FloatingChat() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask in Hindi or English…"
+              placeholder={t("Ask in Hindi or English…")}
               className="flex-1 rounded-full bg-white/5 px-4 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:bg-white/10"
               disabled={busy}
             />
@@ -123,7 +125,7 @@ export function FloatingChat() {
               type="submit"
               disabled={busy || !input.trim()}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E53935] text-white disabled:opacity-50"
-              aria-label="Send"
+              aria-label={t("Send")}
             >
               <Send className="h-4 w-4" />
             </button>
