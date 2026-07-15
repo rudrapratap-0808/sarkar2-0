@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Bell, Cpu, Mail, Phone, Sparkles, User, Zap } from "lucide-react";
+import { ArrowLeft, Bell, Cpu, Mail, Sparkles, User, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
